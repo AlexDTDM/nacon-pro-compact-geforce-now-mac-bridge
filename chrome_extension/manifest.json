@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Nacon Pad Bridge",
+  "version": "0.1.0",
+  "description": "Reads a wired NACON Pro Compact over USB and shows it to GeForce NOW as a standard gamepad.",
+  "minimum_chrome_version": "116",
+  "action": { "default_title": "Open the controller bridge" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://play.geforcenow.com/*", "https://hardwaretester.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://play.geforcenow.com/*", "https://hardwaretester.com/*"],
+      "js": ["relay.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
